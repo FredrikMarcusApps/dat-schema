@@ -3604,6 +3604,12 @@ type ModGrantedSkills {
   Skill: SkillGems
 }
 
+enum RadiusJewelType @indexing(first: 1) {
+  SMALL,
+  NOTABLE,
+  NONE
+}
+
 
 type Mods @tags(list: ["crafting"]) {
   Id: string @unique
@@ -3676,7 +3682,7 @@ type Mods @tags(list: ["crafting"]) {
   BuffTemplate2: [BuffTemplates]
   _: i32
   _: [GrantedEffectsPerLevel]
-  RadiusJewelType: i32
+  RadiusJewelType: RadiusJewelType
   IsEssenceOnlyModifier: bool
   SpawnLevel_Override: i32
   SpawnWeight_Values: [i32]
