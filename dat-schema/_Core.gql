@@ -5757,7 +5757,7 @@ enum Wordlists @indexing(first: 1) {
 
 type Words {
   Wordlist: Wordlists
-  Text: string @unique
+  Text: string
   SpawnWeight_Tags: [Tags]
   SpawnWeight_Values: [i32]
   HASH32: i32
