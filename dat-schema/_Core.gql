@@ -284,6 +284,14 @@ type AlternateTreeVersions {
   _: i32
 }
 
+type AnimatedGuardianInventories {
+  Inventory: Inventories
+  _: i32
+  _: [i32]
+  _: [i32]
+  _: i32
+}
+
 type AnimatedObjectFlags {
   AOFile: string @file(ext: ".ao")
   _: i32
@@ -418,6 +426,7 @@ type Ascendancy {
   _: i32
   _: i32
   LeagueIcon: string
+  _: bool
 }
 
 type AtlasFavouredMapSlots {
@@ -530,6 +539,7 @@ type AtlasNode {
   _: i32
   _: i32
   _: bool
+  _: i32
 }
 
 type AtlasNodeDefinition {
@@ -550,6 +560,7 @@ type AtlasNodeDefinition {
   Area2: WorldAreas
   _: bool
   Header: MapNodeHeader
+  _: i32
 }
 
 type AtlasPositions {
@@ -650,6 +661,10 @@ type BaseItemTypes @tags(list: ["item:def", "item:droptable"]) {
   IgnoreQuantBonus: bool
   _: bool
   ShopTag: ShopTag
+  _: [_]
+  _: [_]
+  _: [_]
+  TalismanEnchants: [Mods]
 }
 
 type BindableVirtualKeys {
@@ -691,6 +706,16 @@ type BloodTypes {
   EffectFirstBloodSmall: DamageEffectVariations
   EffectFirstBloodLarge: DamageEffectVariations
   EffectFirstBloodCrit: MicrotransactionPortalVariations
+}
+
+type BreachStashTabSubStashGroup {
+  Id: string
+  Name: string
+  Group: BreachStashTabSubStashGroup
+  Icon: string
+  _: string
+  _: bool
+  _: f32
 }
 
 enum BuffCategories @indexing(first: 0) { _ }
@@ -1505,6 +1530,22 @@ type DynamicCraftingBenchTypes {
   SoundEffect: SoundEffects
   _: [rid]
   _: i32
+  _: rid
+  _: rid
+  _: rid
+  _: rid
+  _: bool
+  _: rid
+  _: rid
+  _: rid
+  _: rid
+  _: rid
+  _: rid
+  _: rid
+  _: string
+  _: bool
+  OpenSound: SoundEffects
+  CloseSound: SoundEffects
 }
 
 type EclipseMods {
@@ -2147,6 +2188,67 @@ type GrantedEffectStatSetsPerLevel {
   FloatStatsValues: [f32]
 }
 
+type GraphicalItemExchange {
+  Id: string
+  BackgroundArt: string
+  Red: i32
+  Green: i32
+  Blue: i32
+  _: i32
+  _: i32
+  _: i32
+  ButtonLabel: ClientStrings2
+  _: rid # All rows empty
+  _: i32
+  _: bool
+}
+
+type GraphicalItemExchangeSlot {
+  Item: GraphicalItemExchange
+  _: i32
+  Inventory: Inventories
+  _: i32
+  _: i32
+  _: i32
+  _: i32
+  _: i32
+  _: i32
+  _: i32
+  _: bool
+  _: bool
+  ItemCondition: [ItemConditions]
+  GlowArt: string
+  _: i32
+  _: string
+  _: bool
+  _: bool
+}
+
+type GraphicalItemReceptacle {
+  Id: string @unique
+  BackgroundArt: string
+  HoverMessage: ClientStrings
+  _: bool
+  _: bool
+  SoundEffect: SoundEffects
+  _: string
+  ErrorMessage: ClientStrings
+  Script: string
+  _: bool
+  AreaName: ClientStrings2
+  Icon: string
+  Description: ClientStrings
+  _: f32
+  _: f32
+  _: i32
+  _: i32
+  _: i32
+  _: i32
+  _: bool
+  SoundEffect1: SoundEffects
+  SoundEffect2: SoundEffects
+}
+
 type GroundEffects {
   GroundEffectTypesKey: GroundEffectTypes
   _: i32
@@ -2283,6 +2385,12 @@ type ImpactSoundData {
   _: i32
 }
 
+type IndexableNonActiveSupportGems {
+  Index: i32
+  SupportGem: SkillGems
+  Name: string
+}
+
 type IndexableSkillGems {
   Index: i32
   SkillGem1: [SkillGems]
@@ -2328,6 +2436,7 @@ type Inventories {
   _: i32
   _: bool
   _: i32
+  _: rid # All rows empty
 }
 
 enum InventoryType @indexing(first: 0) { _ }
@@ -2391,6 +2500,9 @@ type ItemConditions {
   _: bool
   MinLevel: i32
   MaxLevel: i32
+  _: [_]
+  UniqueName: Words
+  _: rid # All rows empty
 }
 
 type ItemCosts {
@@ -2640,6 +2752,36 @@ type JobRaidBrackets {
   _: i32
 }
 
+# Added 3.29
+type KeywordPopupItemReference {
+  Id: string
+  BaseItemType: BaseItemTypes
+  UniqueName: Words
+  ItemVisualIdentity: ItemVisualIdentity
+  FlavourText: FlavourText
+  Rarity: Rarity
+  ItemLevel: i32
+  _: bool
+}
+
+# Added 3.29
+type KeywordPopupModReference {
+  Id: string
+  Mod: Mods
+  StatDescription: string @file(ext: ".csd")
+}
+
+# Added 3.29
+type KeywordPopups {
+  Id: string @unique
+  Term: string
+  Definition: string
+  _: string
+  _: string
+  ItemReference: KeywordPopupItemReference
+  ModReference: KeywordPopupModReference
+}
+
 type KillstreakThresholds {
   Kills: i32
   "Monster that plays the effect, i.e. the 'nova' etc."
@@ -2685,6 +2827,8 @@ type LeagueInfo {
   _: string @localized
   _: [i32]
   _: string
+  _: bool
+  _: f32
 }
 
 type LeagueInfoPanelVersions {
@@ -2780,6 +2924,7 @@ type MapDeviceRecipes @tags(list: ["item:recipe"]) {
   _: bool
   _: [i32]
   AtlasNode: AtlasNode
+  _: bool
 }
 
 type MapDeviceLayouts {
@@ -2796,6 +2941,7 @@ type MapDeviceLayouts {
   _: i32
   _: i32
   _: [i32]
+  _: i32
 }
 
 type MapDevices {
@@ -2812,6 +2958,7 @@ type MapDevices {
   _: i32
   _: i32
   _: [i32]
+  HideoutDoodan: HideoutDoodads
 }
 
 enum MapFragmentFamilies @indexing(first: 0) { _ }
@@ -2969,6 +3116,7 @@ type MapSeriesTiers {
   SecretsTier: i32
   KeepersTier: i32
   MirageTier: i32
+  AbyssalTier: i32
 }
 
 type MapStashSpecialSubStashGroup {
@@ -3081,6 +3229,7 @@ type MicrotransactionCategory {
 
 type MicrotransactionCharacterPortraitVariations {
   MtxTypeGameSpecific: MtxTypeGameSpecific
+  _: i32
 }
 
 type MicrotransactionCombineFormula {
@@ -3188,6 +3337,7 @@ type MinimapIcons {
   MinimapIconPointerMaxDistance: i32
   _: i32
   _: i32
+  _: i32
 }
 
 type MiniQuestStates {
@@ -3259,9 +3409,9 @@ type MiscObjects {
   Id: string @unique
   EffectVirtualPath: string @files(ext: [".ot", ".otc"])
   PreloadGroupsKeys: [PreloadGroups]
+  EffectHASH32: u32
   _: i32
-  _: i32
-  _: i32
+  ObjectHASH32: u32
 }
 
 type MiscObjectsArtVariations {
@@ -3340,12 +3490,13 @@ enum ModDomains @indexing(first: 1) {
 type ModEffectStats {
   StatsKey: Stats
   TagsKeys: [Tags]
-  _: bool
+  ApplyToExplicit: bool
   _: i32
-  _: bool
-  _: bool
-  _: bool
-  _: i32
+  ApplyToImplicit: bool
+  ApplyToPrefix: bool
+  ApplyToSuffix: bool
+  Multiplier: i32
+  ApplyToEnchant: bool
 }
 
 type ModEquivalencies {
@@ -3354,6 +3505,9 @@ type ModEquivalencies {
   ModsKey1: Mods
   ModsKey2: Mods
   _: bool
+  AbyssalMods1: Mods
+  AbyssalMods2: Mods
+  AbyssalMods3: Mods
 }
 
 type ModFamily {
@@ -3397,6 +3551,12 @@ enum ModGenerationType @indexing(first: 1) {
   NECROPOLIS_HAUNTED
   NECROPOLIS_DEVOTED
   MEMORY_ALTAR
+}
+
+enum GameModes @indexing(first: 0) {
+  ALL
+  NORMAL
+  RUTHLESS
 }
 
 type Mods @tags(list: ["crafting"]) {
@@ -3446,12 +3606,12 @@ type Mods @tags(list: ["crafting"]) {
   MonsterOnDeath: string
   _: i32
   HeistAchievements: [AchievementItems]
-  Heist_SubStatValue1: i32
-  Heist_SubStatValue2: i32
-  Heist_StatsKey0: Stats
-  Heist_StatsKey1: Stats
-  Heist_AddStatValue1: i32
-  Heist_AddStatValue2: i32
+  Stat7Min: i32
+  Stat7Max: i32
+  StatsKey7: Stats
+  StatsKey8: Stats
+  Stat8Min: i32
+  Stat8Max: i32
   InfluenceTypes: InfluenceTypes
   ImplicitTagsKeys: [Tags]
   _: bool
@@ -3475,8 +3635,7 @@ type Mods @tags(list: ["crafting"]) {
   ArchnemesisMinionMod: Mods
   HASH32: u32
   BuffTemplate2: [BuffTemplates]
-  "0: All, 1: Normal, 2: Ruthless"
-  GameMode: i32
+  GameMode: GameModes
   GrantedEffectRuthless: [GrantedEffectsPerLevel]
   _: bool # 3.28 something related to a few of unique mods
 }
@@ -3486,6 +3645,12 @@ type ModSellPriceTypes {
 }
 
 enum ModSetNames @indexing(first: 0) { _ }
+
+type ModSlotType {
+  Id: string
+  _: string
+  ClientString: ClientStrings
+}
 
 type ModType {
   Name: string @unique
@@ -3583,7 +3748,6 @@ type MonsterDeathConditions {
   _: bool
   Mods: [Mods]
   _: i32
-  _: bool
   Animation: [Animation]
   _: i32
   ActiveSkill1: ActiveSkills
@@ -4123,6 +4287,7 @@ type NPCVendorDialogue {
   DialogueCondition: [NPCVendorDialogueConditions]
   _: i32
   _: i32
+  Script: string
 }
 
 type NPCVendorDialogueConditions {
@@ -4247,6 +4412,7 @@ type NPCTalk {
   _: i32
   _: NPCTalk
   Inventory: Inventories
+  _: string
 }
 
 type NPCTalkCategory {
@@ -4277,6 +4443,7 @@ type NPCTextAudio {
   _: bool
   _: f32
   Cooldown: [MiscCooldowns]
+  _: i32
 }
 
 enum NPCTextAudioInterruptRules @indexing(first: 0) { _ }
@@ -4325,6 +4492,10 @@ type PackSizes {
   _: i32
   _: i32
   _: i32
+}
+
+type Pacts {
+  Id: string
 }
 
 type PassiveJewelRadii {
@@ -4380,6 +4551,7 @@ type PassiveSkillOverrides {
   RequiresAdjacent: i32
   MaxAdjacent: i32
   AllocatedPassiveSkill: PassiveSkills
+  TattooBlockingPassive: [PassiveSkills]
 }
 
 type PassiveSkillOverrideTypes {
@@ -4470,6 +4642,7 @@ type PassiveSkills {
   IsBrequelStartingNode: bool
   _: bool
   IsBrequelWomb: bool
+  _: bool
 }
 
 enum PassiveSkillTypes @indexing(first: 0) {
@@ -4505,6 +4678,44 @@ type PassiveSkillTrees {
   PassiveSkillGraph: string
 }
 
+type PassiveSkillTreeConnectionArt {
+  Id: string @unique
+  Normal: string
+  Intermediate2: string
+  Intermediate: string
+  Active: string
+  Mask: string
+  Ornament1: string
+  Ornament2: string
+}
+
+type PassiveSkillTreeConnectionArtDescriptions {
+  ConnectionArt: PassiveSkillTreeConnectionArt
+  _: f32
+  _: f32
+  _: i32
+  _: i32
+}
+
+type PassiveSkillTreeGroupBackgroundArt {
+  _: string
+  Small: string
+  SmallBlank: string
+  Medium: string
+  MediumBlank: string
+  Large: string
+  LargeBlank: string
+}
+
+type PassiveSkillTreeNodeFrameArt {
+  Id: string @unique
+  Normal: string
+  CanAllocate: string
+  Active: string
+  Mask: string @file(ext: ".dds")
+  Header: string
+}
+
 type PassiveSkillTreeTutorial {
   Id: string
   CharactersKey: Characters
@@ -4519,24 +4730,13 @@ type PassiveSkillTreeTutorial {
 }
 
 type PassiveSkillTreeUIArt {
-  Id: string
-  GroupBackgroundSmall: string
-  GroupBackgroundMedium: string
-  GroupBackgroundLarge: string
+  Id: string @unique
   _: bool
-  PassiveFrameNormal: string
-  NotableFrameNormal: string
-  KeystoneFrameNormal: string
-  PassiveFrameActive: string
-  NotableFrameActive: string
-  KeystoneFrameActive: string
-  PassiveFrameCanAllocate: string
-  NotableFrameCanAllocate: string
-  KeystoneCanAllocate: string
   Ornament: string
-  GroupBackgroundSmallBlank: string
-  GroupBackgroundMediumBlank: string
-  GroupBackgroundLargeBlank: string
+  BackgroundArt: PassiveSkillTreeGroupBackgroundArt
+  PassiveFrame: PassiveSkillTreeNodeFrameArt
+  NotableFrame: PassiveSkillTreeNodeFrameArt
+  KeystoneFrame: PassiveSkillTreeNodeFrameArt
 }
 
 type PassiveSkillTreeUIArtAscendancy {
@@ -4602,11 +4802,10 @@ type Pet {
   HideoutCategory: HideoutDoodadCategory
   Skills: [GrantedEffectsPerLevel]
   _: i32
+  _: rid
   _: bool
-  _: rid # All rows empty
   _: bool
-  _: bool
-  _: string
+  MiscObject: MiscObjects
   DropEffect: DropEffects
 }
 
@@ -4920,6 +5119,7 @@ type RogueExileGiants {
 type Rulesets {
   Id: string @unique
   _: [Rulesets]
+  _: [_] # All rows empty
 }
 
 type RunicCircles {
@@ -5097,6 +5297,11 @@ type SkillTrapVariations {
   MiscAnimated: MiscAnimated
 }
 
+type SocketedItemArtOverrides {
+  BaseItemType: BaseItemTypes
+  Override: string
+}
+
 type SocketNotches {
   Id: string
   Description: string
@@ -5227,14 +5432,6 @@ type StashType {
   Icon: string
 }
 
-type StaticLifeBarStyle {
-  Id: string @unique
-  FrameLeftArt: string
-  FrameMiddleArt: string
-  FrameRightArt: string
-  BossOrnamentArt: string
-}
-
 type StatDescriptionFunctions {
   Id: string
   TranslationId: string @unique
@@ -5250,6 +5447,14 @@ enum StatInterpolationTypes @indexing(first: 1) {
   CONSTANT
   LINEAR
   EXPONENTIAL
+}
+
+type StaticLifeBarStyle {
+  Id: string @unique
+  FrameLeftArt: string
+  FrameMiddleArt: string
+  FrameRightArt: string
+  BossOrnamentArt: string
 }
 
 type Stats @tags(list: ["crafting"]) {
@@ -5490,6 +5695,12 @@ type Tips {
   Id: string @unique
   Text: string
   TextXBox: string
+  MinLevel: i32
+  MaxLevel: i32
+  _: i32
+  _: i32
+  _: [_] # All rows empty
+  _: i32
 }
 
 type Topologies {
@@ -5594,6 +5805,20 @@ type UIArtAscendancy {
   RespcBGMiddle: string
   RespcBGBottom: string
   _: i32
+}
+
+type UILocation {
+  Id: string
+  _: i32
+  _: i32
+  _: i32
+  _: i32
+}
+
+type UISize {
+  Id: string
+  Width: i32
+  Height: i32
 }
 
 enum UITalkCategories @indexing(first: 0) { _ }
@@ -5835,11 +6060,14 @@ type WorldAreas {
   Ruleset: Rulesets
   _: i32
   QuestFlag: QuestFlags
-  _: i32
+  QuestState: i32
+  _: [_]
 }
 
 type WorldAreaLeagueChances {
   Id: string @unique
+  _: i32
+  _: i32
   _: i32
   _: i32
   _: i32
@@ -5949,6 +6177,7 @@ type AlternateTreeArt {
   Circle1: string
   Circle2: string
   Glow: string
+  ConnectionArt: PassiveSkillTreeConnectionArt
 }
 
 # Added 3.21
@@ -6183,6 +6412,8 @@ type DisplayCaseTypes {
   TopRightCorner: string
   BottomLeftCorner: string
   BottomRightCorner: string
+  _: f32
+  _: bool
 }
 
 # Added 3.22
@@ -6571,6 +6802,8 @@ type MicrotransactionAfkEffects {
   _: i32
   FlyingStat: [Stats]
   _: bool
+  EffectPack: MiscEffectPacks
+  _: bool
 }
 
 # Added 3.19
@@ -6685,6 +6918,7 @@ type MicrotransactionObjectEffects {
   _: [string]
   _: f32
   _: bool
+  _: i32
   _: i32
 }
 
@@ -6914,6 +7148,8 @@ type StatisticTrackingMicrotransactionsStatistics {
   _: bool
   Text: ClientStrings
   Type: StatisticTrackingMicrotransactionCounterType
+  _: bool
+  _: bool
 }
 
 # Added 3.20
@@ -6996,7 +7232,7 @@ type TryTheNewLeagueVersions {
 }
 
 # Added 3.23
-type UltimatumLifescalingPerLevel {
+type UltimatumLifeScalingPerLevel {
   _: i32
   _: i32
 }
