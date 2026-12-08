@@ -1,3 +1,12 @@
+# Added 0.5.5
+type AbyssAtlasPatterns {
+  Id: string
+  _: i32
+  ContentType: EndgameMapContent
+  Mods: [Mods]
+  Animation: MiscAnimated
+}
+
 type AbyssBenchTicketTypes {
   BaseItemType: BaseItemTypes @unique
   UsableOnItemClasses: [ItemClasses]
@@ -41,6 +50,21 @@ type AchievementItemRewards @tags(list: ["mtx:reward"]) {
   MessagePC: string @localized
   Id: string @unique
   MessageConsole: string @localized
+}
+
+# Added 0.5.5
+type AchievementOmenTypes {
+  BaseItemType: BaseItemTypes
+  Achievement: AchievementItems
+}
+
+type AchievementSetsDisplay {
+  Id: i32 @unique
+  Title: string
+  Art: string
+  Description: string
+  _: bool
+  _: string
 }
 
 type ActionTypes {
@@ -243,13 +267,13 @@ type AfflictionEmotionCraftingAudio {
 
 # Added 0.5
 type AfflictionQuestFogBankValues {
-  _: rid
-  _: [rid]
+  _: EndgameMapAtlas
+  _: [EndgameMapAtlas]
   _: [i32]
   _: [i32]
-  _: rid
+  _: EndgameMapAtlas
   _: i32
-  _: [rid]
+  _: [EndgameMapAtlas]
 }
 
 # Added 0.5
@@ -348,7 +372,7 @@ type AlternateQualityTypes @tags(list: ["item:def"]) {
 type AlternateTreeArt {
   TreeVersion: AlternateTreeVersions @unique
   UIArt: PassiveSkillTreeUIArt
-  MasteryArt: PassiveSkillTreeMasteryArt
+  KeystoneFrameArt: PassiveSkillTreeMasteryArt
   JewelRadiiArt: PassiveJewelRadiiArt
 }
 
@@ -500,6 +524,14 @@ type AtlasClassPassiveClasses {
   Tab: string
 }
 
+type AtlasExiles {
+  Id: string
+  _: i32
+  InfluencedItemIncrStat: Stats
+  MapIcon: string @file(ext: ".dds")
+  MapIcon2: string @file(ext: ".dds")
+}
+
 type AtlasInfluenceData {
   InfluencePack: AtlasInfluenceOutcomes
   MonsterPacks: [MonsterPacks]
@@ -628,6 +660,11 @@ type AzmeriWoodsDustType {
   WeatherArt: MiscAnimated
   BeamArt: MiscBeams
   Text: string @localized
+  BuffTemplate: BuffTemplates
+  WispAnimations: [MiscAnimated]
+  ReleaseAnimation: MiscAnimated
+  WeatherAnimation: MiscAnimated
+  DustAnimation: Mods
 }
 
 type BallisticBounceBehaviour {
@@ -682,7 +719,7 @@ type BaseItemTypes @tags(list: ["item:def", "item:droptable"]) {
   FragmentBaseItemType: BaseItemTypes
   _: bool
   UncutGemSoundEffect: SoundEffects
-  _: rid
+  ItemStance: ItemStances
   _: bool
   Unmodifiable: bool
   Achievement: [AchievementItems]
@@ -714,6 +751,21 @@ type BattlePassTracks {
 type BeyondFactions {
   Id: string @unique
   Boss: MonsterVarieties
+}
+
+type BestiaryRecipes @tags(list: ["item:recipe", "crafting"]) {
+  Id: string @unique
+  Description: string
+  BestiaryRecipeComponentKeys: [BestiaryRecipeComponent]
+  Notes: string
+  Category: BestiaryRecipeCategories
+  _: bool
+  Achievements: [AchievementItems]
+  _: bool
+  _: i32
+  _: i32
+  GameMode: GameModes
+  FlaskMod: Mods
 }
 
 type BetrayalJobs {
@@ -798,14 +850,14 @@ type BloodHitEffects {
 # Added 0.1
 type BloodTypes {
   Id: string @unique
-  GroundEffect: [GroundEffects]
+  Gibs: [MiscAnimated]
   Visual: BuffVisuals
   VisualMoving: BuffVisuals
   _: f32
   _: f32
   _: f32
   DeathEffect: [MiscEffectPacks]
-  _: [string]
+  CorpseStain: [MiscEffectPacks]
   CorpseExplodeEffect: MiscEffectPacks
 }
 
@@ -950,7 +1002,7 @@ type BuffDefinitions {
   _: bool
   IsSkillBuff: bool
   _: i32
-  _: [i32]
+  _: [AchievementItems] # All rows empty
   _: bool
   _: bool
   MultiPartAchievement: [MultiPartAchievements]
@@ -1075,8 +1127,8 @@ type BuffVisualsArtVariations {
 # Added 0.1
 type BuffVisualShapeShiftOverride {
   BuffVisual: BuffVisuals
+  ShapeShiftForm: ShapeShiftForms
   ShapeShiftVisualIdentity: ShapeShiftVisualIdentity
-  _: rid
   EPKFiles: [string] @file(ext: ".epk")
 }
 
@@ -1188,7 +1240,7 @@ type CharacterPanelStats {
   StatsKeys3: [Stats]
   CharacterPanelTabsKey: CharacterPanelTabs
   _: bool
-  _: [i32]
+  StatDescriptionFunctions: [StatDescriptionFunctions]
   _: i32
   StatsKeys4: [Stats]
   _: bool
@@ -1233,12 +1285,9 @@ type Characters {
   Description: string @localized
   StartSkillGem: BaseItemTypes
   _: rid
-  _: i32
+  WeaponSoundType: WeaponSoundTypes
   _: i32
   CharacterSize: i32
-  _: i32
-  _: i32
-  _: i32
   IntroSoundFile: string @file(ext: ".ogg")
   StartWeapons: [BaseItemTypes]
   Gender: string
@@ -1304,12 +1353,12 @@ type CharacterStartStates {
   _: bool
   InfoText: string
   Ascendancy: Ascendancy
-  _: [rid]
-  _: [rid]
+  _: [PassiveSkills]
+  _: [PassiveSkills]
   _: [_] # All rows empty
   _: [_] # All rows empty
-  _: [rid]
-  _: [rid]
+  AttributePassives: [PassiveSkills]
+  AttributeChoices: [PassiveSkills]
   _: bool
 }
 
@@ -1343,7 +1392,7 @@ type Chests {
   _: rid # All rows empty
   UnlockItem: BaseItemTypes
   Encounter_AchievementItemsKeys: [AchievementItems]
-  Environment: Environments
+  LockedError: BackendErrors # All rows empty
   InheritsFrom: string @files(ext: [".ot", ".otc"])
   _: bool
   MinimapIcons: MinimapIcons
@@ -1573,7 +1622,7 @@ type CurrencyExchange {
   Item: BaseItemTypes
   Category: CurrencyExchangeCategories
   SubCategory: CurrencyExchangeCategories
-  _: bool
+  EnabledInStandardLeague: bool
   EnabledInChallengeLeague: bool
   GoldPurchaseFee: i32
   _: bool
@@ -1609,8 +1658,8 @@ type CurrencyItems @tags(list: ["item:def", "item:recipe"]) {
 }
 
 type CurrencyPerItemClassConditions {
+  Currency: CurrencyItems
   ItemClass: ItemClasses
-  _: rid
   _: i32
   _: rid
 }
@@ -1666,8 +1715,8 @@ type DamageCalculationTypes {
   Id: string @unique
   PhysicalDamageStats: [Stats]
   FireDamageStats: [Stats]
-  ColdDamageStats: [Stats]
   LightningDamageStats: [Stats]
+  ColdDamageStats: [Stats]
   ChaosDamageStats: [Stats]
   CritChanceStat: Stats
   CritBonusStat: Stats
@@ -1684,34 +1733,34 @@ type DamageCalculationTypes {
   StatContextFlags: VirtualStatContextFlags
   Type: i32
   IsAttack: bool
-  _: Stats
-  _: DamageCalculationTypes
+  PhysicalStunMultiplierStat: Stats
+  FakeHitForAilments: DamageCalculationTypes
+  IsFakeHitForAilments: bool
+  DoubleCritChanceStat: Stats
+  BaseCritChanceStat: Stats
+  PhysicalFreezeMultiplierStat: Stats
+  FireStunMultiplierStat: Stats
+  ColdStunMultiplierStat: Stats
+  LightningStunMultiplierStat: Stats
+  ChaosStunMultiplierStat: Stats
+  FireFreezeMultiplierStat: Stats
+  ColdFreezeMultiplierStat: Stats
+  LightningFreezeMultiplierStat: Stats
+  ChaosFreezeMultiplierStat: Stats
+  PhysicalPinMultiplierStat: Stats
+  FirePinMultiplierStat: Stats
+  ColdPinMultiplierStat: Stats
+  LightningPinMultiplierStat: Stats
+  ChaosPinMultiplierStat: Stats
   _: bool
-  _: Stats
-  _: Stats
-  _: Stats
-  _: Stats
-  _: Stats
-  _: Stats
-  _: Stats
-  _: Stats
-  _: Stats
-  _: Stats
-  _: Stats
-  _: Stats
-  _: Stats
-  _: Stats
-  _: Stats
-  _: Stats
-  _: bool
-  _: Stats
-  _: Stats
-  _: Stats
-  _: Stats
-  _: Stats
-  _: Stats
-  _: Stats
-  _: Stats
+  AccuracyRatingStat: Stats
+  AccuracyRatingIncreasedStat: Stats
+  AccuracyOverrideFromMinionParentStat: Stats
+  AccuracyRatingFinalStat: Stats
+  AccuracyUnaffectedByDistanceStat: Stats
+  AlwaysHitStat: Stats
+  CanEvadeStat: Stats
+  EventualCritStat: Stats
 }
 
 type DamageEffectVariations {
@@ -1861,6 +1910,11 @@ type DynamicStashSlots {
   _: i32
 }
 
+type ElderGuardians {
+  Id: string
+  MapIcon: string
+}
+
 type Emote {
   Id: string
   _: i16
@@ -1919,6 +1973,7 @@ type EndgameMapAtlas {
   _: bool
   _: bool
   ClientString: ClientStrings2
+  _: i32
 }
 
 type EndgameMapAtlasTowers {
@@ -2111,6 +2166,7 @@ type EndgameMapPins {
   RitualSelectedEPK: string @file(ext: ".epk")
   DeliriumHighlightEPK: string @file(ext: ".epk")
   AudioAnimation: MiscAnimated
+  _: MiscAnimated
 }
 
 type EndgameMapPinIcons {
@@ -2164,6 +2220,30 @@ type EndgameMaps {
   _: bool
   _: string
   _: f32
+  _: bool
+  _: bool
+}
+
+type EndgamePlayerHideoutApplyMods {
+  Id: string @unique
+  _: i32
+  Description: string
+  _: i16
+  _: bool
+  _: i32
+  _: i32
+}
+
+type EndgamePlayerHideoutRewards {
+  Id: string @unique
+  _: i16
+  _: rid # All rows empty
+  _: i32
+  _: string
+  _: bool
+  Rarity: ClientStrings2
+  _: BaseItemTypes
+  _: i32
 }
 
 # Added 0.5
@@ -2238,7 +2318,7 @@ type EndgameSplinterRecipes {
 }
 
 type EnvironmentFootprints {
-  Environment: Environments
+  FootstepAudio: FootstepAudio
   _: i32
   AOFile: [string] @file(ext: ".ao")
 }
@@ -2375,6 +2455,7 @@ type Expedition2Recipes {
   Category: ExpeditionCategory
   RuneWeights: [Expedition2RunesWeights]
   DisabledText: ClientStrings
+  _: [i32]
 }
 
 # Added 0.5
@@ -2428,7 +2509,7 @@ type Expedition2VerisiumCrafts {
   _: [i32]
   _: [_] # All rows empty
   _: i32
-  _: Words
+  NewUniqueName: Words
 }
 
 # Added 0.5
@@ -2471,6 +2552,7 @@ type ExpeditionBalancePerLevel {
   _: f32
   _: i32
   _: i32
+  _: f32
 }
 
 # Added 0.5
@@ -2483,7 +2565,7 @@ type ExpeditionCategory {
 # Added 0.1
 type ExpeditionCurrency @tags(list: ["item:def"]) {
   BaseItemType: BaseItemTypes @unique
-  NPC: ExpeditionNPCs
+  Faction: ExpeditionFactions
   LootSound: SoundEffects
 }
 
@@ -2494,16 +2576,14 @@ type ExpeditionDeals {
   _: i32
   Description: string @localized
   _: [_] # All rows empty
-  _: string
-  _: i32
-  _: i32
+  SoundEffect: SoundEffects
   DealFamily: ExpeditionDealFamilies
 }
 
 # Added 0.1
 type ExpeditionDealsDialogue {
   _: i32
-  ExpeditionCurrency: ExpeditionCurrency
+  NPC: ExpeditionNPCs
   NPCTextAudio: NPCTextAudio
 }
 
@@ -2566,6 +2646,17 @@ type ExtraTerrainFeatures {
 type FadeOnCorpseConsumeEPKs {
   Effect: MiscEffectPacks
   FadeDuration: i32
+}
+
+type FixedHideoutDoodadTypes {
+  Id: string
+  HideoutDoodadsKeys: [HideoutDoodads]
+  BaseTypeHideoutDoodadsKey: HideoutDoodads
+  _: i32
+  _: i32
+  _: bool
+  UnlockQuest: Quest
+  WorldArea: WorldAreas
 }
 
 type Flasks @tags(list: ["item:def"]) {
@@ -2833,6 +2924,31 @@ type GeometryAttack {
   MonsterVariety: [MonsterVarieties]
 }
 
+type GeometryProjectiles {
+  Id: i32
+  Projectile: Projectiles @unique
+  _: bool
+  _: i32
+  _: bool
+  _: i32
+  _: i32
+  _: bool
+  _: i32
+  _: i32
+  _: i32
+  _: bool
+  _: i32
+  _: i32
+  _: bool
+  _: i32
+  _: bool
+  _: bool
+  GeometryChannel: GeometryChannel
+  _: bool
+  _: rid
+  _: i32
+}
+
 # Added 0.1
 type GeometryTrigger {
   _: i32
@@ -2916,7 +3032,7 @@ type GoldRespecPrices {
 }
 
 type GoldVisualIdentities {
-  Icon: EndgameMapPinIcons
+  Rarity: Rarity
   VisualIdentity: ItemVisualIdentity
 }
 
@@ -2971,7 +3087,8 @@ type GrantedEffects {
   _: bool
   RegularVariant: GrantedEffects
   _: bool
-  _: i32
+  "Used as the ID for tables like GeometryAttack"
+  SkillID: i32
   _: i32
   _: i32
   _: bool
@@ -2982,7 +3099,7 @@ type GrantedEffects {
   _: bool
   _: [i32]
   _: i32
-  SupportWeaponRestrictions: [ItemClasses]
+  SupportWeaponRestrictions: [WieldableClasses]
   _: string
   MinionType: MinionType
   _: f32
@@ -3221,6 +3338,12 @@ type HarvestPerLevelValues {
   _: i32
   _: i32
   _: i32
+}
+
+type HarvestSeedItems @tags(list: ["item:def"]) {
+  Id: i32
+  BaseItem: BaseItemTypes
+  DropStat: Stats
 }
 
 # Added 0.1
@@ -3668,7 +3791,7 @@ type ItemVisualIdentity {
   TemplarShape: string
   ShadowShape: string
   ScionShape: string
-  TwoHandSoundType: WeaponSoundTypes
+  TwoHandSoundType: [WeaponSoundTypes]
   _: i32
   Pickup_AchievementItems: [AchievementItems]
   SMFiles: [string] @file(ext: ".sm")
@@ -3693,7 +3816,7 @@ type ItemVisualIdentity {
   _: string
   IsAtlasOfWorldsMapIcon: bool
   IsTier16Icon: bool
-  _: [i32]
+  _: [AchievementItems] # All rows empty
   _: bool
   _: [AchievementItems]
   _: [string]
@@ -3737,6 +3860,7 @@ type ItemVisualIdentity {
   Animation: MiscAnimated
   ShieldHeldAnimatedObject: string @file(ext: ".ao")
   SheathAnimatedObject: string @file(ext: ".ao")
+  _: bool
 }
 
 enum ItemVisualCompositions @indexing(first: 0) {
@@ -3809,7 +3933,7 @@ type KeywordPopupItemReference {
   UniqueName: Words
   ItemVisualIdentity: ItemVisualIdentity
   FlavourText: FlavourText
-  Rarity: Rarity
+  ItemFrameType: ItemFrameType
   ItemLevel: i32
   _: bool
 }
@@ -3932,6 +4056,28 @@ type LegionBalancePerLevel {
   _: i32
 }
 
+type LegionChestCounts {
+  LegionFactionsKey: LegionFactions
+  LegionRanksKey: LegionRanks
+  _: i32
+  _: i32
+  _: i32
+  _: i32
+  MinLevel: i32
+  _: i32
+}
+
+type LegionMonsterCounts {
+  LegionFactionsKey: LegionFactions
+  LegionRanksKey: LegionRanks
+  _: i32
+  _: i32
+  _: i32
+  _: i32
+  _: i32
+  _: i32
+}
+
 # Added 0.1
 type LegionRanks {
   _: i32
@@ -3950,10 +4096,10 @@ type LiquidEmotionOutcomes {
   RadiusJewel: i32
   RubyPrefix: Mods
   RubySuffix: Mods
-  SapphirePrefix: Mods
-  SapphireSuffix: Mods
   EmeraldPrefix: Mods
   EmeraldSuffix: Mods
+  SapphirePrefix: Mods
+  SapphireSuffix: Mods
   DiamondPrefix: Mods
   DiamondSuffix: Mods
   HASH32: u32
@@ -4044,7 +4190,7 @@ type MapDevices {
 type MapDeviceRecipes @tags(list: ["item:recipe"]) {
   Id: string @unique
   RecipeItems: [BaseItemTypes]
-  _: [string]
+  WorldAreas: [WorldAreas]
   MicrotransactionPortalVariation: MicrotransactionPortalVariations
   AreaLevel: i32
   QuestFlag: QuestFlags
@@ -4341,6 +4487,7 @@ type MinimapIcons {
   _: i32
   Name: string
   _: i32
+  _: i32
 }
 
 type MinionCommands {
@@ -4503,6 +4650,14 @@ type ModEffectStats {
   Multiplier: i32
 }
 
+type ModEquivalencies {
+  Id: string @unique
+  ModsKey0: Mods
+  ModsKey1: Mods
+  ModsKey2: Mods
+  _: bool
+}
+
 type ModGrantedSkills {
   Mod: Mods
   Skill: SkillGems
@@ -4562,23 +4717,23 @@ type Mods @tags(list: ["crafting"]) {
   Stat8Value: i32 @interval
   InfluenceType: InfluenceTypes
   ImplicitTags: [Tags]
-  _: bool
-  _: i32
-  _: i32
-  _: i32
-  _: i32
-  _: i32
-  _: i32
-  _: i32
-  _: i32
-  _: i32
-  _: i32
-  _: i32
-  _: i32
-  _: i32
-  _: i32
-  _: i32
-  _: i32
+  HasHardmodeStatValues: bool
+  Stat1MinHardmode: i32
+  Stat1MaxHardmode: i32
+  Stat2MinHardmode: i32
+  Stat2MaxHardmode: i32
+  Stat3MinHardmode: i32
+  Stat3MaxHardmode: i32
+  Stat4MinHardmode: i32
+  Stat4MaxHardmode: i32
+  Stat5MinHardmode: i32
+  Stat5MaxHardmode: i32
+  Stat6MinHardmode: i32
+  Stat6MaxHardmode: i32
+  Stat7MinHardmode: i32
+  Stat7MaxHardmode: i32
+  Stat8MinHardmode: i32
+  Stat8MaxHardmode: i32
   BuffTemplate: BuffTemplates
   ArchnemesisMinionMod: Mods
   HASH32: u32
@@ -4665,6 +4820,27 @@ type MonsterDeathAchievements {
   _: bool
   _: [_] # All rows empty
   _: bool
+  _: i32
+}
+
+type MonsterDeathConditions {
+  Id: string @unique
+  BuffDefinition: [BuffDefinitions]
+  _: bool
+  _: i32
+  Stat: [Stats]
+  _: bool
+  _: i32
+  Rarity: Rarity
+  _: bool
+  Mods: [Mods]
+  _: i32
+  _: bool
+  Animation: [Animation]
+  _: i32
+  ActiveSkill1: ActiveSkills
+  ActiveSkill2: ActiveSkills
+  _: i32
   _: i32
 }
 
@@ -4865,7 +5041,7 @@ type MonsterVarieties {
   Part1_Mods: [Mods]
   Part2_Mods: [Mods]
   Endgame_Mods: [Mods]
-  _: rid # All rows empty
+  _: AchievementItems
   _: i32
   _: i32
   _: [rid] # All rows empty
@@ -4873,7 +5049,7 @@ type MonsterVarieties {
   _: i32
   SinkAnimation_AOFile: string @file(ext: ".ao")
   _: bool
-  _: [rid] # All rows empty
+  _: [MultiPartAchievements] # All rows empty
   _: bool
   _: bool
   _: bool
@@ -5058,8 +5234,7 @@ type NPCDialogueStyles {
   _: i32
   _: i32
   _: [i32]
-  _: NPCDialogueStyles
-  _: string
+  _: [i32]
   _: [i32]
   _: [i32]
   _: i32
@@ -5104,7 +5279,7 @@ type NPCMaster {
   _: bool
   SpawnWeight_TagsKeys: [Tags]
   SpawnWeight_Values: [i32]
-  Audio: NPCAudio
+  Currency: CurrencyItems
   _: i32
   AreaDescription: string
   AwardDisplay: AwardDisplay
@@ -5212,11 +5387,11 @@ type NPCTalk {
   _: bool
   DialogueOption2: string
   ConsoleQuickAction: NPCTalkConsoleQuickActions
-  Music1: Music
+  WorldArea1: WorldAreas
   _: i32
-  _: [rid]
+  Characters: [Characters]
   _: i32
-  Music2: Music
+  WorldArea2: WorldAreas
   _: i32
   QuestFlag3: QuestFlags
   _: bool
@@ -5571,7 +5746,7 @@ type PassiveSkills {
   Stat7Value: i32
   _: i32
   _: i32
-  _: rid
+  VariantType: PassiveSkillVariantTypes
   _: i32
   QuestFlag: QuestFlags
   Requirement: ClientStrings
@@ -5706,6 +5881,16 @@ type PlayerMinionIntrinsicStats {
   Value: i32
 }
 
+type PreloadFromStats {
+  Stat: Stats @unique
+  Animation: [MiscAnimated]
+  Object: [MiscObjects]
+  BuffVisual: [BuffVisuals]
+  EffectPack: [MiscEffectPacks]
+  _: i32
+  GroundEffect: [GroundEffects]
+}
+
 type PrimalAvatarVarieties {
   Monster: MonsterVarieties
   SkillGem: SkillGems
@@ -5722,16 +5907,19 @@ type Projectiles {
   AOFiles: [string] @file(ext: ".ao")
   LoopAnimationIds: [string]
   ImpactAnimationIds: [string]
+  "Raw speed. The client multiplies this by 0.092 to get world units per second"
   ProjectileSpeed: i32
-  _: bool
-  _: i32
-  _: bool
+  "Projectile ends at point where user clicks on the screen"
+  UseTargetLocation: bool
+  CollisionRadius: i32
+  RandomizeVisualRotationOnSpawn: bool
   _: bool
   InheritsFrom: string @files(ext: [".ot", ".otc"])
   MiscAnimated: MiscAnimated
-  _: i32
-  _: bool
-  _: bool
+  "Wider radius used to find collision candidates"
+  CollisionCandidateRadius: i32
+  ApplyProjectileSpeedToAuxiliarySpeed: bool
+  AuxiliarySpeedCannotBeBelowBase: bool
   Stuck_AOFile: [string] @file(ext: ".ao")
   Bounce_AOFile: string @file(ext: ".ao")
   _: i32
@@ -5742,12 +5930,12 @@ type Projectiles {
   MiscAnimatedArrowNova: MiscAnimated
   _: i32
   _: i32
-  _: i32
-  _: i32
-  _: i32
-  _: [string]
-  _: bool
-  _: [i32]
+  VisualScaleMinPercent: i32
+  VisualScaleMaxPercent: i32
+  MiscEffectPackArtVariation: i32
+  FizzleAnimationNames: [string]
+  InheritOwnerVisualScale: bool
+  CollisionBehaviourFlags: [i32]
   _: string
   MiscAnimatedBounce: MiscAnimated
   MiscAnimatedImpact: MiscAnimated
@@ -5786,7 +5974,7 @@ type Quest {
   _: bool
   _: bool
   NormalReward: [QuestRewardType]
-  QuestFlag: [QuestFlags]
+  WorldAreas: [WorldAreas]
 }
 
 # Added 0.5
@@ -5827,30 +6015,20 @@ type QuestItemNPCAudio {
 type QuestRewards @tags(list: ["item:reward"]) {
   RewardOffer: QuestRewardOffers
   RewardOrder: i32
-  _: i32
-  _: i32
-  _: i32
-  _: i32
+  Characters: [Characters] # All rows empty
   Reward: BaseItemTypes
   RewardLevel: i32
   RewardRarity: Rarity
   _: i32
-  _: i32
-  _: i32
-  _: i32
-  _: i32
-  _: i32
-  _: i32
+  _: string
+  _: [Mods] # All rows empty
   RewardStack: i32
   _: bool
   _: bool
   _: [_] # All rows empty
   _: i32
   _: i32
-  _: i32
-  _: i32
-  _: i32
-  _: i32
+  _: [_] # All rows empty
   _: i32
   _: rid
   _: i32
@@ -5920,7 +6098,7 @@ type QuestStaticRewards {
   Message: ClientStrings
   _: i32
   _: bool
-  Achievement: QuestAchievements
+  CompletionNotification: CompletionNotifications
 }
 
 # Added 0.1
@@ -5954,10 +6132,7 @@ type RecheckActiveSkillEnabledStats {
 
 type RecombinableClasses {
   Id: ItemClasses
-  _: i32
-  _: i32
-  _: i32
-  _: i32
+  Currency: BaseItemTypes
   _: i32
 }
 
@@ -5965,6 +6140,14 @@ type RelicItemEffectVariations {
   Id: string @unique
   Description: string
   DDSFile: string @file(ext: ".dds")
+}
+
+# Added 0.5.5
+type RelicStashTabSubGroup {
+  Id: string
+  ButtonArt: string
+  Name: string
+  SubTab: bool
 }
 
 type ReservationSkillsAudio {
@@ -5976,6 +6159,12 @@ type ReservationSkillsAudio {
 type ResistancePenaltyPerAreaLevel {
   AreaLevel: i32
   Penalty: i32
+}
+
+# Added 0.5.5
+type RitualAreaCompletionFlags {
+  WorldArea: WorldAreas
+  QuestFlag: QuestFlags
 }
 
 # Added 0.5
@@ -6002,6 +6191,11 @@ type RitualBalancePerLevel {
   _: i32
   _: i32
   _: f32
+  _: i32
+  _: i32
+  _: i32
+  _: i32
+  _: i32
   _: i32
   _: i32
   _: i32
@@ -6053,6 +6247,16 @@ type RitualStashTabLayout {
   SlotSize: i32
   SlotStyle: StashTabInventorySlotStyle
   MiniIcon: string # mini icon in top left corner
+}
+
+# Added 0.5.5
+type RitualWorldAreaGroups {
+  _: WorldAreas
+  _: i32
+  Boss: [MonsterVarieties]
+  CompletionQuestFlag: QuestFlags
+  BossStandalone: [MonsterVarieties]
+  _: bool
 }
 
 # Added 0.1
@@ -6188,6 +6392,13 @@ type ShapeShiftBoneSizes {
   ShapeShiftForm: ShapeShiftForms
   Bone: string
   Size: f32
+}
+
+# Added 0.5.5
+type ShapeShiftCharacterEffectReplacements {
+  VisualIdentity: ItemVisualIdentity
+  ShapeshiftForm: ShapeShiftForms
+  EffectReplacement: string
 }
 
 type ShapeShiftForms {
@@ -6395,8 +6606,8 @@ type SkillGems @tags(list: ["item:def"]) {
   IsVaalVariant: bool
   GlobalSkillLevelStat: Stats
   GemType: i32
-  _: bool
-  _: bool
+  RegisterPrimaryGrantedEffect: bool
+  RegisterSecondaryGrantedEffect: bool
   AwakenedVariant: SkillGems
   RegularVariant: SkillGems
   GemColour: i32
@@ -6476,6 +6687,8 @@ type SkillSurgeEffects {
   _: bool
   _: [rid]
   _: f32
+  _: rid # All rows empty
+  _: rid # All rows empty
 }
 
 type SkillWeaponEffectsArtVariations {
@@ -6501,6 +6714,20 @@ type StatConvertAltAttackContainer {
   ExtraStat: [Stats]
 }
 
+type StatDescriptionFunctions {
+  Id: string
+  TranslationId: string @unique
+}
+
+type StatisticTrackingMapDeviceLabels {
+  MapDevice: StatisticTrackingMapDevices
+  _: i32
+  _: i32
+  _: i32
+  _: i32
+  _: i32
+}
+
 type Strongboxes {
   ChestsKey: Chests @unique
   SpawnWeight: i32
@@ -6512,6 +6739,7 @@ type Strongboxes {
   BasicSpawnChanceStat: Stats
   RequiredSpawnStat: [Stats]
   BlockingSpawnStat: [Stats]
+  _: bool
 }
 
 type StrongboxPacks {
@@ -6558,9 +6786,9 @@ type SoulCores {
   Type: SoulCoreTypes
   TierHigher: SoulCores
   IsSocketBound: bool
-  _: bool
-  _: bool
-  _: bool
+  CanSocketInMartialArtistSlots: bool
+  CanSocketInUniqueItems: bool
+  CanSocketInJewellery: bool
   ExtraDescription: ClientStrings2
   _: bool
   CanSocketInCorruptedSanctified: bool
@@ -6717,27 +6945,29 @@ type StatisticTrackingMicrotransactionsStatistics {
   _: i32
   _: i32
   _: bool
+  _: bool
 }
 
 type Stats @tags(list: ["crafting"]) {
   Id: string @unique
-  _: bool
+  "Sends changes to registered external stat listeners"
+  IsPublic: bool
   IsLocal: bool
   IsWeaponLocal: bool
   Semantic: StatSemantics
-  _: bool
+  "Routes changes into the party-visible stat update list"
+  IsParty: bool
   IsVirtual: bool
   MainHandAlias_Stat: Stats
   OffHandAlias_Stat: Stats
-  _: bool
+  "Propagates changes into child or layered stat containers for recalculation"
+  IsProxied: bool
   HASH32: u32
   BelongsActiveSkills: [ActiveSkills] @ref(column: "Id")
   Category: PassiveSkillStatCategories
   _: bool
-  _: bool
-  """
-  If not, displayed in advanced mod description as " — Unscalable Value"
-  """
+  "Marks stats that are registered by ApplyDamageFunctions"
+  IsApplyDamageFunctionStat: bool
   IsScalable: bool
   ContextFlags: [VirtualStatContextFlags]
   DotFlag: [VirtualStatContextFlags]
@@ -7093,6 +7323,9 @@ type UltimatumEncounterTypes {
   _: bool
   QuestFlag: QuestFlags
   NPCText: NPCTextAudio
+  _: bool
+  _: i32
+  _: i32
 }
 
 type UltimatumModifiers {
@@ -7105,8 +7338,7 @@ type UltimatumModifiers {
   Name: string
   Icon: string
   HASH16: u16
-  _: i16
-  _: [string]
+  _: [UltimatumModifierTypes] # All rows empty
   BuffTemplates: [BuffTemplates]
   Tier: i32
   Description: string
@@ -7116,6 +7348,15 @@ type UltimatumModifiers {
   MapStats: [Stats]
   MapStatValues: [i32]
   MapMods: [Mods]
+  _: i32 # All rows 0
+  _: i32 # All rows 0
+  _: i32 # All rows 0
+  PreviousTiers: [UltimatumModifiers]
+  NextTier: UltimatumModifiers
+  _: bool
+  _: [i32]
+  _: i32
+  _: i32
 }
 
 type UltimatumMonsterPackFamily {
@@ -7143,9 +7384,10 @@ type UltimatumTrialLength {
 type UltimatumWagerTypes {
   Id: string @unique
   HASH16: u16
-  CurrencyItem: CurrencyItems
+  BaseItemType: BaseItemTypes
   Count: i32
   DisplayText: string @localized
+  _: i32
 }
 
 type UncutGems {
@@ -7170,7 +7412,7 @@ type UniqueChests {
   AOFile: string @file(ext: ".ao")
   _: bool
   DaemonMods: [Mods]
-  AppearanceChestsKey: Chests
+  LockedError: BackendErrors # All rows empty
   ChestsKey: Chests
   Achievement: [AchievementItems]
   _: i32
@@ -7255,10 +7497,7 @@ type WeaponClasses {
 
 type WeaponImpactSoundData {
   Id: string @unique
-  _: i32
-  _: i32
-  _: i32
-  _: i32
+  WeaponSoundType: WeaponSoundTypes
   _: i32
   _: i32
   _: i32
@@ -7314,6 +7553,69 @@ type WieldableClasses {
   _: i32
 }
 
+enum Wordlists @indexing(first: 1) {
+  ITEM_PREFIX
+  ITEM_SUFFIX
+  MONSTER_PREFIX
+  MONSTER_SUFFIX
+  MONSTER_TITLE
+  UNIQUE_ITEM
+  STRONGBOX_PREFIX
+  STRONGBOX_SUFFIX
+  ESSENCE
+  TEST
+  VILLAGER_PREFIX
+  VILLAGER_SUFFIX
+  MERCENARY_PREFIX
+  MERCENARY_SUFFIX
+  INCURSION_UNIQUE_FORGEMASTER_PREFIX
+  INCURSION_UNIQUE_FORGEMASTER_SUFFIX
+  INCURSION_RARE_FORGEHAND_PREFIX
+  INCURSION_RARE_FORGEHAND_SUFFIX
+  INCURSION_RARE_SPY_MASTER_PREFIX
+  INCURSION_RARE_SPY_MASTER_SUFFIX
+  INCURSION_UNIQUE_SPY_MASTER_PREFIX
+  INCURSION_UNIQUE_SPY_MASTER_SUFFIX
+  INCURSION_RARE_DRILL_SERGEANT_PREFIX
+  INCURSION_RARE_DRILL_SERGEANT_SUFFIX
+  INCURSION_RARE_FLESH_SURGEON_PREFIX
+  INCURSION_RARE_FLESH_SURGEON_SUFFIX
+  INCURSION_T3_RARE_FLESH_SURGEON_PREFIX
+  INCURSION_T3_RARE_FLESH_SURGEON_SUFFIX
+  INCURSION_UNIQUE_QUEEN_FLESH_SURGEON_PREFIX
+  INCURSION_UNIQUE_QUEEN_FLESH_SURGEON_SUFFIX
+  INCURSION_RARE_THAUMATURGE_PREFIX
+  INCURSION_RARE_THAUMATURGE_SUFFIX
+  INCURSION_UNIQUE_THAUMATURGE_PREFIX
+  INCURSION_UNIQUE_THAUMATURGE_SUFFIX
+  INCURSION_RARE_BLOOD_PRIEST_PREFIX
+  INCURSION_RARE_BLOOD_PRIEST_SUFFIX
+  INCURSION_UNIQUE_BLOOD_PRIEST_PREFIX
+  INCURSION_UNIQUE_BLOOD_PRIEST_SUFFIX
+  INCURSION_RARE_COMMANDER_PAST_PREFIX
+  INCURSION_RARE_COMMANDER_PAST_SUFFIX
+  INCURSION_UNIQUE_COMMANDER_PAST_PREFIX
+  INCURSION_UNIQUE_COMMANDER_PAST_SUFFIX
+  INCURSION_RARE_COMMANDER_PRESENT_PREFIX
+  INCURSION_RARE_COMMANDER_PRESENT_SUFFIX
+  INCURSION_UNIQUE_COMMANDER_PRESENT_PREFIX
+  INCURSION_UNIQUE_COMMANDER_PRESENT_SUFFIX
+  INCURSION_UNIQUE_STATUE_BOSS_PREFIX
+  INCURSION_UNIQUE_STATUE_BOSS_SUFFIX
+  INCURSION_UNIQUE_QUADRILLA_PREFIX
+  INCURSION_UNIQUE_QUADRILLA_SUFFIX
+  INCURSION_UNIQUE_FUSED_SKELETON_PREFIX
+  INCURSION_UNIQUE_FUSED_SKELETON_SUFFIX
+  INCURSION_UNIQUE_SENTINEL_PREFIX
+  INCURSION_UNIQUE_SENTINEL_SUFFIX
+  INCURSION_UNIQUE_COLOSSUS_PREFIX
+  INCURSION_UNIQUE_COLOSSUS_SUFFIX
+  INCURSION_UNIQUE_SUN_PRIEST_PREFIX
+  INCURSION_UNIQUE_SUN_PRIEST_SUFFIX
+  INCURSION_UNIQUE_CHAINED_BEAST_PREFIX
+  INCURSION_UNIQUE_CHAINED_BEAST_SUFFIX
+}
+
 type WorldAreas {
   Id: string
   Name: string
@@ -7346,20 +7648,17 @@ type WorldAreas {
   MaxLevel: i32
   _: i32
   IsHideout: bool
-  _: i32
-  _: i32
+  _: string
   Tags: [Tags]
   _: rid # All rows empty
   _: rid # All rows empty
-  _: i32
-  _: i32
+  _: string
   _: rid # All rows empty
-  _: [string]
+  _: [AchievementItems] # All rows empty
   IsUniqueMapArea: bool
   _: rid # All rows empty
   _: rid # All rows empty
-  _: i32
-  _: i32
+  _: string
   _: i32
   Environment: Environments
   _: i32
@@ -7403,10 +7702,7 @@ type WorldAreaLeagueChances {
   _: i32
   _: i32
   _: i32
-  _: i32
-  _: i32
-  _: i32
-  _: i32
+  _: [i32]
   _: i32 # ShrineChance?
   _: i32 # ShrineChance?
   _: i32
@@ -7426,6 +7722,7 @@ type WorldAreaLeagueChances {
   StoneCirclesChance: i32
   VaalTempleChance: i32 # Fate of the Vaal league
   ExpeditionChance: i32
+  RitualChance: i32
 }
 
 # Added 0.3

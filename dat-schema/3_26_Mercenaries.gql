@@ -21,8 +21,9 @@ type MercenaryBuilds {
   Name: string
   _: i32
   IsInfamous: bool
-  IdleSkill: MercenarySkills
-  _: string
+  _: i32
+  _: i32
+  _: [_] # All rows empty
   _: [string]
   Achievements: [AchievementItems]
   WieldableTypes: [MercenaryWieldableTypes]
@@ -32,9 +33,9 @@ type MercenaryBuilds {
 type MercenaryBuildExtraStats {
   Id: string
   Stat: Stats
-  Value1: i32
-  Value2: i32
-  Value3: i32
+  Level24: i32
+  Level68: i32
+  Level84: i32
   Category: MercenaryBuildStatsCategories
 }
 
@@ -126,4 +127,8 @@ type MercenarySupports {
 
 type MercenaryWieldableTypes {
   ItemClass: ItemClasses
+}
+
+type MercenaryDisabledUniques {
+  UniqueName: Words
 }

@@ -1,6 +1,28 @@
 # noinspection GraphQLMemberRedefinition,GraphQLTypeRedefinition
 enum AccountQuestFlags @indexing(first: 0) { _ }
 
+type AtlasPassiveSkillSubTrees {
+  Id: string @unique
+  UI_Image: string
+  UI_Background: string
+  IllustrationX: i32
+  IllustrationY: i32
+  CounterX: i32
+  CounterY: i32
+  _: ClientStrings
+  _: ClientStrings
+  _: ClientStrings
+  _: string
+  _: string
+  _: f32
+  Description: string
+  _: i32
+  _: i32
+  _: i32
+  _: i32
+  Icon: string @file(ext: ".dds")
+}
+
 type AtlasTrees {
   Id: string
   Name: string
@@ -66,6 +88,7 @@ enum AchievementSets @indexing(first: 0) { _ }
 type AchievementSetsDisplay {
   Id: i32 @unique
   Title: string
+  Art: string
 }
 
 type ActiveSkills {
@@ -79,8 +102,8 @@ type ActiveSkills {
   WeaponRestriction_ItemClassesKeys: [ItemClasses]
   WebsiteDescription: string
   WebsiteImage: string
-  _: bool
-  _: string
+  HideOnWebsite: bool
+  GrantedEffect: string
   _: bool
   SkillTotemId: SkillTotems
   IsManuallyCasted: bool
@@ -88,9 +111,9 @@ type ActiveSkills {
   Output_StatKeys: [Stats]
   MinionActiveSkillTypes: [ActiveSkillType]
   _: bool
-  _: bool
-  _: [Stats]
-  _: i32
+  IsGem: bool
+  SecondarySkillSpecificStats: [Stats]
+  SkillMine: i32
   AlternateSkillTargetingBehavioursKey: AlternateSkillTargetingBehaviours
   _: bool
   AIFile: string @file(ext: ".ai")
@@ -252,6 +275,7 @@ type AlternatePassiveSkills {
   AchievementItemsKeys: [AchievementItems]
   _: i32
   _: i32
+  NodeSounds: PassiveSkillTreeNodeSounds
 }
 
 enum PassiveSkillSizes @indexing(first: 1) {
@@ -263,12 +287,13 @@ enum PassiveSkillSizes @indexing(first: 1) {
 
 type AlternateSkillTargetingBehaviours {
   Id: string @unique
-  _: i32
+  "Maximum targeting distance used when no actor-specific override applies"
+  MaxDistance: i32
   ClientStrings: ClientStrings
-  _: i32
-  _: i32
-  _: i32
-  _: [i32]
+  MaxMineTargetingDistance: i32
+  MaxTrapTargetingDistance: i32
+  MaxTotemTargetingDistance: i32
+  TargetingFlags: [i32]
 }
 
 type AlternateTreeVersions {
@@ -282,6 +307,14 @@ type AlternateTreeVersions {
   _: i32
   _: i32
   _: i32
+  Name: string
+}
+
+type AlternateTreeVersionKeystones {
+  Version: AlternateTreeVersions
+  StatValue: i32
+  Conqueror: string
+  InternalVersion: i32
 }
 
 type AnimatedGuardianInventories {
@@ -427,6 +460,7 @@ type Ascendancy {
   _: i32
   LeagueIcon: string
   _: bool
+  _: PassiveSkillTreeUIArt
 }
 
 type AtlasFavouredMapSlots {
@@ -437,12 +471,12 @@ type AtlasFavouredMapSlots {
 
 type AtlasMissionTypes {
   Id: string
-  Stats: [Stats]
-  StatValues: [i32]
   Astrolabe: BaseItemTypes
-  _: i32
-  _: i32
-  _: rid # All rows empty
+  _: NPCTextAudio
+  ThreadType: AtlasThreadTypes
+  _: string
+  _: string
+  _: string
 }
 
 type AtlasFog {
@@ -534,12 +568,10 @@ type AtlasNode {
   _: bool
   _: f32
   _: bool
-  _: i32
-  _: i32
-  _: i32
-  _: i32
+  MapNodeHeader: MapNodeHeader
   _: bool
   _: i32
+  _: bool
 }
 
 type AtlasNodeDefinition {
@@ -561,6 +593,7 @@ type AtlasNodeDefinition {
   _: bool
   Header: MapNodeHeader
   _: i32
+  _: bool
 }
 
 type AtlasPositions {
@@ -575,6 +608,46 @@ type AtlasRegions {
   MemoryVault: WorldAreas
   _: [_] # All rows empty
   _: [_] # All rows empty
+}
+
+type AtlasThreadDynamicInventorySlots {
+  Id: string @unique
+  ThreadType: AtlasThreadTypes
+  _: i32
+  _: string
+  _: i32
+  _: i32
+  _: i32
+  BaseItemTypes: [BaseItemTypes]
+}
+
+type AtlasThreadsLayout {
+  Id: string @unique
+  _: i32
+  _: string
+}
+
+type AtlasThreadTiers {
+  ThreadType: AtlasThreadTypes
+  Tier: i32
+  _: [_] # All rows empty
+  _: [_] # All rows empty
+  _: [_] # All rows empty
+  _: [_] # All rows empty
+  _: bool
+}
+
+type AtlasThreadTypes {
+  Id: string @unique
+  _: string
+  Stats: [Stats]
+  StatValues: [i32]
+  BaseItemType: BaseItemTypes
+  _: Stats
+  _: Stats
+  _: Stats
+  _: Tags
+  _: string
 }
 
 type AtlasUberMonsterLifeScalingPerLevel {
@@ -645,20 +718,19 @@ type BaseItemTypes @tags(list: ["item:def", "item:droptable"]) {
   VendorRecipe_AchievementItems: [AchievementItems]
   "the inflection identifier used for i18n in related fields"
   Inflection: string
-  Equip_AchievementItemsKey: AchievementItems
+  EquipAchievements: [AchievementItems]
   IsCorrupted: bool
   Identify_AchievementItems: [AchievementItems]
   IdentifyMagic_AchievementItems: [AchievementItems]
   "the item which represents this item in the fragment stash tab"
   FragmentBaseItemTypesKey: BaseItemTypes
   _: bool
-  _: rid # All rows empty
-  _: rid # All rows empty
+  SoundEffect2: SoundEffects
+  ItemStance: ItemStances
   _: bool
   Unmodifiable: bool
   Achievement1: [AchievementItems]
   Achievement2: [AchievementItems]
-  IgnoreQuantBonus: bool
   _: bool
   ShopTag: ShopTag
   _: [_]
@@ -753,7 +825,7 @@ type BuffDefinitions {
   _: bool
   IsSkillBuff: bool
   _: i32
-  _: [i32]
+  _: [rid] # All rows empty
   _: bool
   _: bool
   MultiPartAchievement: [MultiPartAchievements]
@@ -793,7 +865,7 @@ type BuffTemplates {
   StatsKey: [Stats]
   _: i32
   _: i32
-  _: bool
+  InPresence: bool
   _: Stats
 }
 
@@ -839,6 +911,7 @@ type BuffVisualOrbTypes {
   _: f32
   _: bool
   _: f32
+  _: i32
   _: i32
 }
 
@@ -930,7 +1003,7 @@ type CharacterPanelStats {
   StatsKeys3: [Stats]
   CharacterPanelTabsKey: CharacterPanelTabs
   _: bool
-  _: [i32]
+  StatDescriptionFunctions: [StatDescriptionFunctions]
   _: i32
   _: bool
 }
@@ -1107,7 +1180,7 @@ type Chests {
   _: rid # All rows empty
   UnlockItem: BaseItemTypes
   Encounter_AchievementItemsKeys: [AchievementItems]
-  Environment: Environments
+  LockedError: BackendErrors
   InheritsFrom: string @files(ext: [".ot", ".otc"])
   _: bool
   MinimapIcons: MinimapIcons
@@ -1123,6 +1196,9 @@ type Chests {
   IsHardmode: bool
   StatsHardmode: [Stats]
   _: bool
+  ObjectQuickAction: [WorldObjectQuickActions]
+  _: bool
+  _: i32
 }
 
 type ClientStrings {
@@ -1173,7 +1249,7 @@ type Colours {
 type Commands {
   Id: string @unique
   Command: string
-  _: bool
+  SendsGenericCommandPacket: bool
   EnglishCommand: string
   Description: string
   _: bool
@@ -1225,13 +1301,14 @@ type CoreLeagues {
   _: [Stats]
   _: bool
   _: Stats
+  SurpassingChanceStat: Stats
 }
 
 type CostTypes {
   Id: string @unique
   StatsKey: Stats
   FormatText: string
-  _: i32
+  Divisor: i32
 }
 
 enum CraftingBenchCustomActions @indexing(first: 0) {
@@ -1253,7 +1330,7 @@ type CraftingBenchOptions @tags(list: ["crafting"]) {
   SocketColours: string
   Sockets: i32
   ItemQuantity: i32
-  _: [i32]
+  _: [ItemClasses] # All rows empty
   Description: string
   IsDisabled: bool
   IsAreaOption: bool
@@ -1277,6 +1354,7 @@ type CraftingBenchOptions @tags(list: ["crafting"]) {
   PassiveSkills: [PassiveSkills]
   Tags: [Tags]
   _: [i32]
+  _: bool
 }
 
 type CraftingBenchSortCategories {
@@ -1304,9 +1382,9 @@ type CraftingBenchUnlockCategories {
 type CraftingItemClassCategories {
   Id: string @unique
   ItemClasses: [ItemClasses]
-  _: string
+  CategoryCode: string
   Text: string
-  _: [rid]
+  CraftingBenchTypes: [CraftingBenchTypes]
 }
 
 type CurrencyItems @tags(list: ["item:def", "item:recipe"]) {
@@ -1350,6 +1428,17 @@ type CurrencyStashTabLayout {
 
 enum CurrencyUseTypes @indexing(first: 0) { _ }
 
+type CustomAddModCurrency {
+  BaseItemType: BaseItemTypes
+  ItemClasses: [ItemClasses]
+  BaseItemTypes: [BaseItemTypes]
+  Tags: [Tags]
+  _: bool
+  _: bool
+  Mod: Mods
+  _: i32
+}
+
 type DaemonSpawningData {
   Id: string
   MonsterVarieties: [MonsterVarieties]
@@ -1382,7 +1471,7 @@ type DamageParticleEffects {
 enum DamageParticleEffectTypes @indexing(first: 0) { _ }
 
 type Dances {
-  MtxTypeKey: MtxTypes
+  MtxTypeKey: MtxTypeGameSpecific
   CharactersKey: Characters
 }
 
@@ -1613,6 +1702,34 @@ type EinharPackFallback {
   MonsterPack: [MonsterPacks]
 }
 
+type EmptyVisualSlotOverrides {
+  Stat: Stats
+  _: i32
+  ItemClass: ItemClasses
+  ItemVisualIdentity: ItemVisualIdentity
+  _: i32
+  _: i32
+  _: i32
+  _: i32
+}
+
+type EndgamePlayerHideoutApplyMods {
+  Id: string @unique
+  _: i16
+  _: bool
+  MissionType: AtlasMissionTypes
+}
+
+type EndgamePlayerHideoutRewards {
+  Id: string @unique
+  _: i16
+  _: rid # All rows empty
+  _: i32
+  _: string
+  _: bool
+  Rarity: ClientStrings2
+}
+
 type EndlessLedgeChests {
   Id: string @unique
   WorldAreasKey: WorldAreas
@@ -1639,7 +1756,7 @@ type EnvironmentTransitions {
   _: i32
   Environment: [Environments]
   _: [string]
-  _: i32
+  _: f32
 }
 
 type EssenceStashTabLayout {
@@ -1674,8 +1791,8 @@ type ExecuteGEAL {
   _: i32
   _: i32
   _: bool
-  _: [_] # All rows empty
   _: bool
+  _: [_] # All rows empty
   _: i32
   _: i32
   _: i32
@@ -1764,6 +1881,16 @@ type ExtraTerrainFeatures {
   _: i32
 }
 
+type FishingHookTypes {
+  Index: i32 @unique
+  Name: string
+}
+
+type FishingLureTypes {
+  Index: i32 @unique
+  Name: string
+}
+
 type FixedHideoutDoodadTypes {
   Id: string
   HideoutDoodadsKeys: [HideoutDoodads]
@@ -1773,6 +1900,7 @@ type FixedHideoutDoodadTypes {
   _: bool
   UnlockQuest: Quest
   WorldArea: WorldAreas
+  _: bool
 }
 
 type FixedMissions {
@@ -2015,6 +2143,8 @@ type GeometryProjectiles {
   _: bool
   _: rid
   _: i32
+  _: string
+  _: string
 }
 
 type GeometryTrigger {
@@ -2113,26 +2243,30 @@ type GrantedEffects {
   ExcludedActiveSkillTypes: [ActiveSkillType]
   "This support gem only supports active skills that come from gem items"
   SupportsGemsOnly: bool
-  _: i32
+  HASH32: u32
   _: [i32]
   CannotBeSupported: bool
-  _: i32
+  LifeLeechBehaviourCategory: i32
   CastTime: i32
   ActiveSkill: ActiveSkills
   IgnoreMinionTypes: bool
-  _: bool
+  CooldownNotRecoverDuringActive: bool
   AddedMinionActiveSkillTypes: [ActiveSkillType]
   Animation: Animation
   MultiPartAchievement: MultiPartAchievements
   _: bool
   SupportWeaponRestrictions: [ItemClasses]
   RegularVariant: GrantedEffects
-  _: i32
+  "Used as the ID for tables like GeometryAttack"
+  SkillID: i32
   _: i32
   _: i32
   _: bool
   StatSet1: GrantedEffectStatSets
   StatSet2: [GrantedEffectStatSets]
+  SupportName: string
+  SupportDescription: string
+  SupportIcon: string
 }
 
 type GrantedEffectsPerLevel {
@@ -2146,7 +2280,7 @@ type GrantedEffectsPerLevel {
   VaalSouls: i32
   VaalStoredUses: i32
   CooldownGroup: i32
-  _: i32
+  PvPDamageMultiplier: i32
   SoulGainPreventionDuration: i32
   AttackSpeedMultiplier: i32
   _: i32
@@ -2386,13 +2520,13 @@ type ImpactSoundData {
 }
 
 type IndexableNonActiveSupportGems {
-  Index: i32
+  Index: i32 @unique
   SupportGem: SkillGems
   Name: string
 }
 
 type IndexableSkillGems {
-  Index: i32
+  Index: i32 @unique
   SkillGem1: [SkillGems]
   Name1: string
   SkillGem2: [SkillGems]
@@ -2401,7 +2535,7 @@ type IndexableSkillGems {
 }
 
 type IndexableSupportGems @tags(list: ["crafting"]) {
-  Index: i32
+  Index: i32 @unique
   SupportGem: SkillGems @unique
   Name: string
 }
@@ -2552,6 +2686,7 @@ type ItemFrameType {
   DisplayString: ClientStrings
   ColorMarkup: string
   _: i32
+  _: i32
 }
 
 type ItemisedVisualEffect {
@@ -2590,6 +2725,7 @@ type ItemNoteCode {
   # One of these bools was previously called "Show", but unclear which one it is now
   _: bool
   _: bool
+  _: bool
 }
 
 enum ItemSetNames @indexing(first: 0) { _ }
@@ -2613,7 +2749,7 @@ type ItemVisualEffect {
   TwoHandedAxeEPKFile: string @file(ext: ".epk")
   ClawEPKFile: string @file(ext: ".epk")
   PETFile: string @file(ext: ".pet")
-  Shield: [string] @file(ext: ".epk")
+  Shield: string @file(ext: ".epk")
   _: bool
   _: string
 }
@@ -2687,7 +2823,7 @@ type ItemVisualIdentity {
   TemplarShape: string
   ShadowShape: string
   ScionShape: string
-  _: i32
+  _: [i32]
   _: i32
   Pickup_AchievementItemsKeys: [AchievementItems]
   SMFiles: [string] @file(ext: ".sm")
@@ -2723,11 +2859,12 @@ type ItemVisualIdentity {
   UniqueStat4: Stats
   _: [rid] # All rows empty
   _: [rid] # All rows empty
+  _: string
+  _: string
+  _: string
+  _: [ItemVisualShaderEffect]
+  _: i32
   _: bool
-  _: string
-  _: string
-  _: string
-  _: [rid]
 }
 
 enum ItemVisualCompositions @indexing(first: 0) {
@@ -2759,7 +2896,7 @@ type KeywordPopupItemReference {
   UniqueName: Words
   ItemVisualIdentity: ItemVisualIdentity
   FlavourText: FlavourText
-  Rarity: Rarity
+  FrameType: ItemFrameType
   ItemLevel: i32
   _: bool
 }
@@ -2857,10 +2994,11 @@ type LeagueStaticRewards {
   _: rid
   _: rid
   _: i32
-  _: i32
   _: bool
   _: [i32]
   _: [rid]
+  _: rid # All rows empty
+  _: i32
 }
 
 type LevelRelativePlayerScaling {
@@ -2935,13 +3073,12 @@ type MapDeviceLayouts {
   _: [f32]
   _: [f32]
   MapKey: MapKeys
-  _: i32
-  _: string
   _: bool
   _: i32
-  _: i32
+  _: [i32]
   _: [i32]
   _: i32
+  _: bool
 }
 
 type MapDevices {
@@ -2979,6 +3116,7 @@ type MapFragmentMods {
   MapFragmentLimit: i32
   _: bool
   _: [i32]
+  _: bool
 }
 
 type MapInhabitants {
@@ -2996,6 +3134,12 @@ type MapKeys {
 type MapMissionIcon {
   Mission: string @unique
   Icon: string
+}
+
+type MapModIcons {
+  Mod: Mods
+  Icon: string
+  Description: string
 }
 
 type MapNodeHeader {
@@ -3117,6 +3261,7 @@ type MapSeriesTiers {
   KeepersTier: i32
   MirageTier: i32
   AbyssalTier: i32
+  AuguryTier: i32
 }
 
 type MapStashSpecialSubStashGroup {
@@ -3323,6 +3468,11 @@ type MicrotransactionSocialFrameVariations {
   BK2File: string @file(ext: ".bk2")
 }
 
+type MicrotransactionTiers {
+  _: rid
+  _: [i32]
+}
+
 type MicrotransactionTrackingMapFragmentTypes {
   BaseItemType: BaseItemTypes @unique
   _: i32
@@ -3351,7 +3501,7 @@ type MiscAnimated {
   Id: string @unique
   AOFile: string @file(ext: ".ao")
   PreloadGroupsKeys: [PreloadGroups]
-  _: i32
+  EffectCategory: i32
   _: i32
   HASH32: u32
 }
@@ -3360,7 +3510,7 @@ type MiscAnimatedArtVariations {
   Id: string
   Animation: [MiscAnimated]
   _: i32
-  _: i32
+  Variant: i32
   Stats: Stats
 }
 
@@ -3485,6 +3635,12 @@ enum ModDomains @indexing(first: 1) {
   NECROPOLIS_MONSTER
   IDOL
   GRAFT
+  DEEPWATER_CHART
+  DEEPWATER_BORDER
+  MERCENARY
+  DUCAT_CRAFTED
+  HARVEST_TREE
+  LEGION_MONOLITH
 }
 
 type ModEffectStats {
@@ -3547,10 +3703,11 @@ enum ModGenerationType @indexing(first: 1) {
   _
   WEAPON_TREE
   WEAPON_TREE_RECOMBINED
-  _
+  AZMERI_EMPOWERED_MONSTER
   NECROPOLIS_HAUNTED
   NECROPOLIS_DEVOTED
   MEMORY_ALTAR
+  DEEPWATER_VOYAGE_PLANNER
 }
 
 enum GameModes @indexing(first: 0) {
@@ -3584,10 +3741,10 @@ type Mods @tags(list: ["crafting"]) {
   SpawnWeight_Values: [i32]
   TagsKeys: [Tags]
   GrantedEffectsPerLevelKeys: [GrantedEffectsPerLevel]
-  _: [rid]
+  AuraFlags: [ModAuraFlags]
   MonsterMetadata: string
   MonsterKillAchievements: [AchievementItems]
-  ArchnemesisType: [ModType]
+  ChestOpenAchievements: [AchievementItems]
   Stat5Min: i32
   Stat5Max: i32
   StatsKey5: Stats
@@ -3614,30 +3771,35 @@ type Mods @tags(list: ["crafting"]) {
   Stat8Max: i32
   InfluenceTypes: InfluenceTypes
   ImplicitTagsKeys: [Tags]
-  _: bool
-  _: i32
-  _: i32
-  _: i32
-  _: i32
-  _: i32
-  _: i32
-  _: i32
-  _: i32
-  _: i32
-  _: i32
-  _: i32
-  _: i32
-  _: i32
-  _: i32
-  _: i32
-  _: i32
+  HasHardmodeStatValues: bool
+  Stat1MinHardmode: i32
+  Stat1MaxHardmode: i32
+  Stat2MinHardmode: i32
+  Stat2MaxHardmode: i32
+  Stat3MinHardmode: i32
+  Stat3MaxHardmode: i32
+  Stat4MinHardmode: i32
+  Stat4MaxHardmode: i32
+  Stat5MinHardmode: i32
+  Stat5MaxHardmode: i32
+  Stat6MinHardmode: i32
+  Stat6MaxHardmode: i32
+  Stat7MinHardmode: i32
+  Stat7MaxHardmode: i32
+  Stat8MinHardmode: i32
+  Stat8MaxHardmode: i32
   BuffTemplate1: BuffTemplates
   ArchnemesisMinionMod: Mods
   HASH32: u32
   BuffTemplate2: [BuffTemplates]
   GameMode: GameModes
   GrantedEffectRuthless: [GrantedEffectsPerLevel]
-  _: bool # 3.28 something related to a few of unique mods
+  IsUnscalable: bool
+  _: [GrantedEffects]
+  _: [GrantedEffects]
+  DisplayGrantedEffects: bool
+  _: i32
+  _: bool
 }
 
 type ModSellPriceTypes {
@@ -3654,7 +3816,7 @@ type ModSlotType {
 
 type ModType {
   Name: string @unique
-  _: [Stats]
+  Stats: [Stats]
   ModSellPriceTypesKeys: [ModSellPriceTypes]
   _: bool
 }
@@ -3988,7 +4150,7 @@ type MonsterTypes {
 type MonsterVarieties {
   Id: string @unique
   MonsterTypesKey: MonsterTypes
-  _: i32
+  MovementSpeed: i32
   ObjectSize: i32
   MinimumAttackDistance: i32
   MaximumAttackDistance: i32
@@ -4054,7 +4216,7 @@ type MonsterVarieties {
   Part1_ModsKeys: [Mods]
   Part2_ModsKeys: [Mods]
   Endgame_ModsKeys: [Mods]
-  _: rid
+  _: AchievementItems
   _: i32
   _: i32
   Achievement: [AchievementItems]
@@ -4062,7 +4224,7 @@ type MonsterVarieties {
   _: i32
   SinkAnimation_AOFile: string @file(ext: ".ao")
   _: bool
-  _: [rid]
+  _: [MultiPartAchievements]
   _: bool
   _: bool
   _: bool
@@ -4262,8 +4424,7 @@ type NPCDialogueStyles {
   _: i32
   _: i32
   _: [i32]
-  _: NPCDialogueStyles
-  _: string
+  _: [_] # All rows empty
   _: [i32]
   _: [i32]
   _: i32
@@ -4325,7 +4486,7 @@ type NPCMaster {
   Signature_ModsKey: Mods
   SpawnWeight_TagsKeys: [Tags]
   SpawnWeight_Values: [i32]
-  Stat: Stats
+  Currency: CurrencyItems
   Achievement: [AchievementItems]
   AfflictionAchievement: [AchievementItems]
   League: CoreLeagues
@@ -4401,11 +4562,11 @@ type NPCTalk {
   _: bool
   DialogueOption2: string
   ConsoleQuickAction: NPCTalkConsoleQuickActions
-  Music1: Music
+  WorldArea1: WorldAreas
   _: i32
   _: [_] # All rows empty
   _: i32
-  Music2: Music
+  WorldArea2: WorldAreas
   _: i32
   _: rid # All rows empty
   _: bool
@@ -4413,6 +4574,7 @@ type NPCTalk {
   _: NPCTalk
   Inventory: Inventories
   _: string
+  _: i32
 }
 
 type NPCTalkCategory {
@@ -4506,6 +4668,13 @@ type PassiveJewelRadii {
   ClientString: ClientStrings
 }
 
+type PassiveJewelRadiiArt {
+  Id: string @unique
+  Circle1: string
+  Circle2: string
+  Glow: string
+}
+
 type PassiveJewelSlots {
   Slot: PassiveSkills
   ClusterJewelSize: PassiveTreeExpansionJewelSizes
@@ -4514,6 +4683,7 @@ type PassiveJewelSlots {
   ProxySlot: PassiveSkills
   StartIndices: [i32]
   _: bool
+  _: i32
 }
 
 type PassiveJewelNodeModifyingStats {
@@ -4567,6 +4737,13 @@ type PassiveOverrideLimits {
   _: bool
 }
 
+type PassiveSkillMasteryArt {
+  Id: string @unique
+  InactiveIcon: string @file(ext: ".dds")
+  ActiveIcon: string @file(ext: ".dds")
+  ActiveEffectImage: string
+}
+
 type PassiveSkillMasteryEffects {
   Id: string
   HASH16: u16
@@ -4581,12 +4758,10 @@ type PassiveSkillMasteryEffects {
 type PassiveSkillMasteryGroups {
   Id: string @unique
   MasteryEffects: [PassiveSkillMasteryEffects]
-  InactiveIcon: string @file(ext: ".dds")
-  ActiveIcon: string @file(ext: ".dds")
-  ActiveEffectImage: string
   _: bool
   SoundEffect: SoundEffects
   MasteryCountStat: Stats
+  Art: PassiveSkillMasteryArt
 }
 
 type PassiveSkills {
@@ -4643,6 +4818,24 @@ type PassiveSkills {
   _: bool
   IsBrequelWomb: bool
   _: bool
+  _: i32
+  VariantType: PassiveSkillVariantTypes
+  AtlasSubTree: AtlasPassiveSkillSubTrees
+  _: bool
+  _: bool
+  _: bool
+  UIArt: PassiveSkillTreeUIArt
+}
+
+type PassiveSkillVariants {
+  Type: PassiveSkillVariantTypes
+  Variant: PassiveSkills
+}
+
+type PassiveSkillVariantTypes {
+  Id: string @unique
+  _: bool
+  _: bool
 }
 
 enum PassiveSkillTypes @indexing(first: 0) {
@@ -4676,6 +4869,8 @@ type PassiveSkillTrees {
   Name: ClientStrings
   UIArt: PassiveSkillTreeUIArt
   PassiveSkillGraph: string
+  _: PassiveSkillTreeUIArt
+  _: PassiveSkillTreeUIArt
 }
 
 type PassiveSkillTreeConnectionArt {
@@ -4716,6 +4911,14 @@ type PassiveSkillTreeNodeFrameArt {
   Header: string
 }
 
+type PassiveSkillTreeNodeSounds {
+  Id: string
+  _: rid # All rows empty
+  _: rid # All rows empty
+  SoundEffect: SoundEffects
+  _: rid # All rows empty
+}
+
 type PassiveSkillTreeTutorial {
   Id: string
   CharactersKey: Characters
@@ -4732,11 +4935,15 @@ type PassiveSkillTreeTutorial {
 type PassiveSkillTreeUIArt {
   Id: string @unique
   _: bool
-  Ornament: string
   BackgroundArt: PassiveSkillTreeGroupBackgroundArt
   PassiveFrame: PassiveSkillTreeNodeFrameArt
   NotableFrame: PassiveSkillTreeNodeFrameArt
   KeystoneFrame: PassiveSkillTreeNodeFrameArt
+  ConnectionArt: PassiveSkillTreeConnectionArt
+  StartFrame: PassiveSkillTreeNodeFrameArt
+  _: PassiveSkillTreeNodeFrameArt
+  JewelFrame: PassiveSkillTreeNodeFrameArt
+  _: string
 }
 
 type PassiveSkillTreeUIArtAscendancy {
@@ -4842,7 +5049,7 @@ type PreloadFromStats {
   BuffVisual: [BuffVisuals]
   EffectPack: [MiscEffectPacks]
   _: i32
-  GroundEffect: [GroundEffects]
+  GroundEffectTypes: [GroundEffectTypes]
 }
 
 type PreloadGroups {
@@ -4856,17 +5063,20 @@ type Projectiles {
   AOFiles: [string] @file(ext: ".ao")
   LoopAnimationIds: [string]
   ImpactAnimationIds: [string]
+  "Raw speed. The client multiplies this by 0.092 to get world units per second"
   ProjectileSpeed: i32
-  _: bool
-  _: i32
-  _: bool
+  "Projectile ends at point where user clicks on the screen"
+  UseTargetLocation: bool
+  CollisionRadius: i32
+  RandomizeVisualRotationOnSpawn: bool
   _: bool
   InheritsFrom: string @files(ext: [".ot", ".otc"])
   _: i32
   MiscAnimated: MiscAnimated
-  _: i32
-  _: bool
-  _: bool
+  "Wider radius used to find collision candidates"
+  CollisionCandidateRadius: i32
+  ApplyProjectileSpeedToAuxiliarySpeed: bool
+  AuxiliarySpeedCannotBeBelowBase: bool
   Stuck_AOFile: [string] @file(ext: ".ao")
   Bounce_AOFile: string @file(ext: ".ao")
   _: i32
@@ -4877,12 +5087,12 @@ type Projectiles {
   MiscAnimatedArrowNova: MiscAnimated
   _: i32
   _: i32
-  _: i32
-  _: i32
-  _: i32
-  _: [string]
-  _: bool
-  _: [i32]
+  VisualScaleMinPercent: i32
+  VisualScaleMaxPercent: i32
+  MiscEffectPackArtVariation: i32
+  FizzleAnimationNames: [string]
+  InheritOwnerVisualScale: bool
+  CollisionBehaviourFlags: [i32]
   _: string
 }
 
@@ -4916,7 +5126,7 @@ type Quest {
 
 type QuestAchievements {
   Id: string @unique
-  QuestStates: [i32]
+  QuestFlags: [QuestFlags]
   _: [i32]
   AchievementItems: [AchievementItems]
   NPCs: [NPCs]
@@ -4957,7 +5167,7 @@ type QuestRewards @tags(list: ["item:reward"]) {
   RewardStack: i32
   _: bool
   _: bool
-  _: [_] # All rows empty
+  Archetypes: [Archetypes]
   _: i32
   _: i32
   _: [rid]
@@ -5120,6 +5330,7 @@ type Rulesets {
   Id: string @unique
   _: [Rulesets]
   _: [_] # All rows empty
+  _: string
 }
 
 type RunicCircles {
@@ -5137,6 +5348,12 @@ type SalvageBoxes {
 
 type SessionQuestFlags {
   QuestFlag: QuestFlags
+}
+
+type ShaperApparitionAbility {
+  Index: i32 @unique
+  GrantedEffect: GrantedEffects
+  Name: string
 }
 
 type ShieldTypes @tags(list: ["item:def"]) {
@@ -5214,8 +5431,8 @@ type SkillGems @tags(list: ["item:def"]) {
   _: bool
   _: bool
   _: bool
-  _: bool
-  _: bool
+  RegisterPrimaryGrantedEffect: bool
+  RegisterSecondaryGrantedEffect: bool
   AwakenedVariant: SkillGems
   RegularVariant: SkillGems
   GemColour: i32
@@ -5435,6 +5652,8 @@ type StashType {
 type StatDescriptionFunctions {
   Id: string
   TranslationId: string @unique
+  _: i32
+  _: bool
 }
 
 enum StatDescriptionTypes @indexing(first: 0) {
@@ -5459,23 +5678,24 @@ type StaticLifeBarStyle {
 
 type Stats @tags(list: ["crafting"]) {
   Id: string @unique
-  _: bool
+  "Sends changes to registered external stat listeners"
+  IsPublic: bool
   IsLocal: bool
   IsWeaponLocal: bool
   Semantics: StatSemantics
-  _: bool
+  "Routes changes into the party-visible stat update list"
+  IsParty: bool
   IsVirtual: bool
   MainHandAlias_StatsKey: Stats
   OffHandAlias_StatsKey: Stats
-  _: bool
+  "Propagates changes into child or layered stat containers for recalculation"
+  IsProxied: bool
   HASH32: u32
   BelongsActiveSkillsKey: [ActiveSkills] @ref(column: "Id")
   Category: PassiveSkillStatCategories
   _: bool
-  _: bool
-  """
-  If not, displayed in advanced mod description as " — Unscalable Value"
-  """
+  "Marks stats that are registered by ApplyDamageFunctions"
+  IsApplyDamageFunctionStat: bool
   IsScalable: bool
   ContextFlags: [VirtualStatContextFlags]
   DotFlag: [VirtualStatContextFlags]
@@ -5521,15 +5741,16 @@ type SummonedSpecificBarrels {
 type SummonedSpecificMonsters {
   Id: i32
   MonsterVarietiesKey: MonsterVarieties @unique
-  _: i32
+  "Fallback key used to load game-object resources when MonsterVarietiesKey is null"
+  GameObjectRegisterKey: i32
   SummonEffect: MiscAnimated
   _: bool
   _: bool
   _: i32
   _: i32
   _: bool
-  ModFamily: ModFamily
-  _: rid # All rows empty
+  BuffDefinition: BuffDefinitions
+  BuffVisual: BuffVisuals
   _: i32
   _: bool
   _: i32
@@ -5711,6 +5932,7 @@ type Topologies {
   _: i32
   _: [i32]
   _: i32
+  _: bool
 }
 
 type TradeMarketCategory {
@@ -5788,6 +6010,7 @@ type Tutorial {
   _: bool
   _: bool
   _: i32
+  _: bool
 }
 
 type UIArtAscendancy {
@@ -5842,8 +6065,8 @@ type UniqueChests {
   _: [i32]
   AOFile: string @file(ext: ".ao")
   _: bool
-  _: [i32]
-  AppearanceChestsKey: Chests
+  DaemonMods: [Mods]
+  LockedError: BackendErrors
   ChestsKey: Chests
   Achievement: [AchievementItems]
 }
@@ -5914,10 +6137,7 @@ type VoteType {
   Text: string
   AcceptText: string
   RejectText: string
-  _: i32
-  _: i32
-  _: i32
-  _: i32
+  QuestFlag: QuestFlags
 }
 
 enum WeaponArmourCommon @indexing(first: 0) { _ }
@@ -6056,7 +6276,6 @@ type WorldAreas {
   LeagueChance1: WorldAreaLeagueChances
   _: i32
   LeagueChance2: WorldAreaLeagueChances
-  MusicCategory: MusicCategories
   Ruleset: Rulesets
   _: i32
   QuestFlag: QuestFlags
@@ -6069,6 +6288,7 @@ type WorldAreaLeagueChances {
   _: i32
   _: i32
   _: i32
+  _: [i32]
   _: i32
   _: i32
   _: i32
@@ -6107,15 +6327,18 @@ type WorldAreaLeagueChances {
   _: i32
   _: i32
   _: i32
-  _: i32
-  _: i32
-  _: i32
-  _: i32
+  _: [i32]
 }
 
 type WorldObjectDisplayedApplicableItems {
   Id: string
   BaseItemType: [BaseItemTypes]
+}
+
+type WorldObjectQuickActions {
+  Id: string
+  UIArt: string
+  String: string
 }
 
 type WorldPopupIconTypes {
@@ -6174,10 +6397,9 @@ type AdditionalMonstersFromMapStats {
 # Added 3.19
 type AlternateTreeArt {
   TreeVersion: AlternateTreeVersions @unique
-  Circle1: string
-  Circle2: string
-  Glow: string
-  ConnectionArt: PassiveSkillTreeConnectionArt
+  RadiiArt: PassiveJewelRadiiArt
+  UIArt: PassiveSkillTreeUIArt
+  _: rid # All rows empty
 }
 
 # Added 3.21
@@ -6226,10 +6448,7 @@ type BattlePassRewards {
   _: bool
   RewardTitle: string
   ItemFrameType: ItemFrameType
-  _: i32
-  _: i32
-  _: i32
-  _: i32
+  Track: BattlePassTracks
   BaseItemTypeReward: BaseItemTypes
   _: i32
 }
@@ -6640,9 +6859,9 @@ type HudVisualsFromStat {
   Stat: Stats @unique
   LifeVisual: HudLifeVisuals
   EnergyShieldVisual: HudEnergyShieldVisuals
-  ManaVisual: HudManaVisuals
+  DivinationVisual: DivinationWindowVisuals
   TradeVisual: TradeWindowVisuals
-  ManaFlaskVisual: HudManaVisuals
+  ManaVisual: HudManaVisuals
   _: bool
 }
 
@@ -6936,7 +7155,7 @@ type MicrotransactionOnKillBeams {
 # Added 3.21
 type MicrotransactionOnKillConditions {
   Id: string @unique
-  Rarity: [MicrotransactionRarityDisplay]
+  Rarity: [Rarity]
   _: [_] # All rows empty
   _: [_] # All rows empty
   _: i32
@@ -7016,9 +7235,10 @@ type MinionType {
 }
 
 type MinionDoublingStatTypes {
-  Id: i32
+  Index: i32 @unique
   Stat: Stats
   MinionType: MinionType
+  Name: string
 }
 
 # Added 3.23
@@ -7119,6 +7339,7 @@ type StatisticTrackingMapDeviceLabels {
   _: i32
   _: i32
   _: i32
+  _: string
 }
 
 # Added 3.23

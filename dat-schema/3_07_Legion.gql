@@ -34,6 +34,8 @@ type LegionChestCounts {
   _: i32
   MinLevel: i32
   _: i32
+  _: i32
+  _: i32
 }
 
 type LegionChestTypes {
@@ -74,6 +76,8 @@ type LegionMonsterCounts {
   _: i32
   _: i32
   _: i32
+  _: i32
+  _: i32
 }
 
 enum LegionMonsterTypes @indexing(first: 0) { _ }
@@ -94,7 +98,7 @@ type LegionMonsterVarieties {
   _: [i32]
   _: i32
   _: i32
-  _: [i32]
+  Animations: [Animation]
   MonsterVarietiesKey2: MonsterVarieties
 }
 

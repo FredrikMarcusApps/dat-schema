@@ -35,7 +35,7 @@ type ExpeditionStandaloneLifeScalingPerLevel {
 type ExpeditionCurrency @tags(list: ["item:def"]) {
   BaseItemType: BaseItemTypes
   Tier: i32
-  NPC: ExpeditionNPCs
+  Faction: ExpeditionFactions
   LootSound: SoundEffects
 }
 
@@ -46,7 +46,7 @@ type ExpeditionDeals {
   TextAudio: NPCTextAudio
   Description: string @localized
   BuyAchievements: [AchievementItems]
-  NPCShop: NPCShop
+  SoundEffect: SoundEffects
   DealFamily: ExpeditionDealFamilies
 }
 
@@ -86,6 +86,20 @@ type ExpeditionFactions {
   Progress2Vaal: NPCTextAudio
   Progress3Final: NPCTextAudio
   Tags: Tags
+}
+
+type ExpeditionGwennenCraftingOptions {
+  Id: i32
+  Deal: ExpeditionDeals
+  _: i32
+  _: i32
+  ItemConditions: [ItemConditions]
+  _: i32
+  _: i32
+  _: i32
+  _: string
+  _: i32
+  _: bool
 }
 
 type ExpeditionMarkersCommon {

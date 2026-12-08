@@ -102,6 +102,7 @@ type BetrayalTargets {
   ScriptArgument: string
   _: [_] # All rows empty
   _: [i32]
+  _: MonsterVarieties
 }
 
 type BetrayalTraitorRewards @tags(list: ["item:droptable"]) {
@@ -122,7 +123,7 @@ type BetrayalUpgrades {
   _: [i32]
   ItemVisualIdentityKey0: ItemVisualIdentity
   ItemVisualIdentityKey1: ItemVisualIdentity
-  GrantedEffectsKey: GrantedEffects
+  ItemVisualIdentityKey2: ItemVisualIdentity # All rows empty
   _: i32
   ItemClassesKey: ItemClasses
 }
